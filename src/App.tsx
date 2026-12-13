@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
 type Screen =
   | 'home'
@@ -473,7 +474,7 @@ const submit = async (e: React.FormEvent<HTMLFormElement>) => {
   }
 
   try {
-    const response = await fetch('http://127.0.0.1:8000/api/register', {
+    const response = await fetch(`${API_BASE_URL}/api/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -819,7 +820,7 @@ const submit = async () => {
 
   try {
     const response = await fetch(
-      'http://127.0.0.1:8000/api/save-exam-result',
+      `${API_BASE_URL}/api/save-exam-result`,
       {
         method: 'POST',
         headers: {
@@ -1025,7 +1026,7 @@ const next = async () => {
   if (step === 4 && confirmed) {
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/submit-enrollment',
+        `${API_BASE_URL}/api/submit-enrollment`,
         {
           method: 'POST',
           headers: {
@@ -1341,7 +1342,7 @@ const [confirmPassword, setConfirmPassword] = useState('')
   go={go}
   onCourse={async (course, secondChoice, campus) => {
   try {
-    const response = await fetch('http://127.0.0.1:8000/api/submit-course', {
+    const response = await fetch(`${API_BASE_URL}/api/submit-course`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
